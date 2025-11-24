@@ -1,12 +1,11 @@
 ---
 name: implementation-plans
 description: Creates concise, executable implementation plans for solo developer working with AI agents. Validates assumptions, avoids timelines, focuses on actionable steps with clear human/AI delegation.
-location: .claude/skills/implementation-plans
 ---
 
 # Implementation Plans Skill
 
-This skill guides creation of implementation plans for Bobby, a solo implementer working with AI agents (not teams requiring approval).
+This skill guides creation of implementation plans for solo implementers working with AI agents (not teams requiring approval).
 
 ## Core Principles
 
@@ -86,17 +85,17 @@ Including approval gates, week-based timelines, team alignment meetings.
 
 For detailed guidance, reference these files:
 
-**Validation practices**: `@.claude/skills/implementation-plans/validation-checklist.md`
+**Validation practices**: `validation-checklist.md`
 - Comprehensive assumption checklist
 - Common technology gotchas
 - Data validation patterns
 
-**AI delegation**: `@.claude/skills/implementation-plans/ai-delegation-patterns.md`
+**AI delegation**: `ai-delegation-patterns.md`
 - How to frame steps for AI execution
 - When human review is critical
 - Context requirements for AI tasks
 
-**Examples**: `@.claude/skills/implementation-plans/examples/`
+**Examples**: `examples/`
 - Good plan: database migration
 - Bad plan: stakeholder-heavy approach
 - Complex plan: RAG pipeline implementation

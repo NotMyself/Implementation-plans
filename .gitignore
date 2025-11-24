@@ -18,3 +18,13 @@ Thumbs.db
 *.tmp
 *.bak
 *.log
+
+# Claude Code state (if testing locally)
+.claude/state/
+
+# Node modules (if any tooling is added)
+node_modules/
+
+# Build artifacts
+dist/
+build/

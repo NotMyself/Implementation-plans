@@ -1,10 +1,10 @@
-# Implementation Plans Skill for Claude Code
+# Implementation Plans Plugin for Claude Code
 
-A Claude Code skill that creates concise, executable implementation plans for solo developers working with AI agents.
+A Claude Code plugin that provides a skill for creating concise, executable implementation plans for solo developers working with AI agents.
 
-## What This Skill Does
+## What This Plugin Does
 
-This skill transforms how Claude Code creates implementation plans by:
+This plugin provides an Implementation Plans skill that transforms how Claude Code creates implementation plans by:
 
 - **Eliminating enterprise theater**: No stakeholder approvals, week-based timelines, or sign-off gates
 - **Validating assumptions first**: Asks clarifying questions and flags uncertain assumptions before committing to an approach
@@ -23,38 +23,35 @@ This skill is designed for:
 
 ## Installation
 
-### Option 1: Direct Download
+### Option 1: Via Marketplace (Recommended)
 
-1. Download this repository as a ZIP file
-2. Extract to `.claude/skills/implementation-plans/` in your project or home directory
-   ```bash
-   # For project-specific skill
-   mkdir -p .claude/skills/implementation-plans
-   unzip implementation-plans.zip -d .claude/skills/implementation-plans/
-   
-   # For global skill (all projects)
-   mkdir -p ~/.claude/skills/implementation-plans
-   unzip implementation-plans.zip -d ~/.claude/skills/implementation-plans/
-   ```
-
-### Option 2: Git Clone
+First, add the claude-dotnet-marketplace if you haven't already:
 
 ```bash
-# For project-specific skill
-git clone https://github.com/NotMyself/Implementation-plans.git .claude/skills/implementation-plans
-
-# For global skill (all projects)
-git clone https://github.com/NotMyself/Implementation-plans.git ~/.claude/skills/implementation-plans
+/plugin marketplace add NotMyself/claude-dotnet-marketplace
 ```
 
-### Option 3: Git Submodule (for version control)
-
-If you want to track the skill version in your project:
+Then install the plugin:
 
 ```bash
-cd your-project
-git submodule add https://github.com/NotMyself/Implementation-plans.git .claude/skills/implementation-plans
+/plugin install implementation-plans@NotMyself
 ```
+
+### Option 2: Manual Installation
+
+Clone this repository into your Claude Code plugins directory:
+
+```bash
+# For all projects (recommended)
+cd ~/.claude/plugins
+git clone https://github.com/NotMyself/implementation-plans.git
+
+# For a specific project
+cd your-project/.claude/plugins
+git clone https://github.com/NotMyself/implementation-plans.git
+```
+
+Then enable the plugin in your Claude Code settings.
 
 ## Verification
 
@@ -74,18 +71,25 @@ Claude should:
 
 ```
 implementation-plans/
-├── SKILL.md                           # Core principles and process
-├── validation-checklist.md            # Comprehensive assumption validation
-├── ai-delegation-patterns.md          # AI execution guidance
-└── examples/
-    ├── good-database-migration.md     # Exemplar plan
-    ├── bad-stakeholder-heavy.md       # Anti-pattern example
-    └── rag-pipeline-example.md        # Complex implementation example
+├── .claude-plugin/
+│   └── plugin.json                    # Plugin metadata
+├── skills/
+│   └── implementation-plans/          # The skill bundled in this plugin
+│       ├── SKILL.md                   # Core principles and process
+│       ├── validation-checklist.md    # Comprehensive assumption validation
+│       ├── ai-delegation-patterns.md  # AI execution guidance
+│       └── examples/
+│           ├── good-database-migration.md     # Exemplar plan
+│           ├── bad-stakeholder-heavy.md       # Anti-pattern example
+│           └── rag-pipeline-example.md        # Complex implementation example
+├── README.md
+├── CHANGELOG.md
+└── LICENSE
 ```
 
 ## Usage
 
-The skill is automatically invoked when you ask Claude Code to create an implementation plan. Common trigger phrases:
+Once installed, the Implementation Plans skill is automatically available to Claude. It will be invoked when you ask Claude Code to create an implementation plan. Common trigger phrases:
 
 - "Create an implementation plan for..."
 - "I need a plan to..."
@@ -126,16 +130,16 @@ Claude will:
 
 ### Customization
 
-You can customize the skill by editing the files:
+You can fork this plugin and customize the skill files:
 
-- **SKILL.md**: Modify core principles or process
-- **validation-checklist.md**: Add domain-specific validation patterns
-- **ai-delegation-patterns.md**: Add your team's delegation conventions
-- **examples/**: Add examples from your own projects
+- **skills/implementation-plans/SKILL.md**: Modify core principles or process
+- **skills/implementation-plans/validation-checklist.md**: Add domain-specific validation patterns
+- **skills/implementation-plans/ai-delegation-patterns.md**: Add your team's delegation conventions
+- **skills/implementation-plans/examples/**: Add examples from your own projects
 
 ### Project-Specific Adjustments
 
-Create a `.claude/CLAUDE.md` file with project-specific guidance that works with this skill:
+Create a `.claude/CLAUDE.md` file with project-specific guidance that works with this plugin:
 
 ```markdown
 ## Implementation Plans
@@ -149,16 +153,16 @@ When creating implementation plans for this project:
 
 ## Progressive Disclosure
 
-The skill uses progressive disclosure to keep Claude's context efficient:
+The Implementation Plans skill uses progressive disclosure to keep Claude's context efficient:
 
 - **SKILL.md**: Always loaded (core principles)
-- **validation-checklist.md**: Loaded when validation patterns needed
-- **ai-delegation-patterns.md**: Loaded when delegation details needed
-- **examples/**: Loaded when specific examples would help
+- **validation-checklist.md**: Referenced when validation patterns needed
+- **ai-delegation-patterns.md**: Referenced when delegation details needed
+- **examples/**: Referenced when specific examples would help
 
-Claude automatically loads additional files as needed based on your request complexity.
+Claude automatically references additional files as needed based on your request complexity.
 
-## Anti-Patterns This Skill Prevents
+## Anti-Patterns This Plugin Prevents
 
 ❌ **The Assumption Cascade**: Building multi-step plans on unverified assumptions  
 ✅ **Fix**: Front-loads verification or explicitly flags assumptions
@@ -174,7 +178,7 @@ Claude automatically loads additional files as needed based on your request comp
 
 ## Examples
 
-See the `examples/` directory for complete examples:
+See the `skills/implementation-plans/examples/` directory for complete examples:
 
 - **good-database-migration.md**: Shows proper validation and AI delegation
 - **bad-stakeholder-heavy.md**: Demonstrates anti-patterns to avoid
@@ -182,7 +186,7 @@ See the `examples/` directory for complete examples:
 
 ## Contributing
 
-Found a way to improve the skill? Contributions welcome:
+Found a way to improve the plugin? Contributions welcome:
 
 1. Fork the repository
 2. Create a feature branch
@@ -203,10 +207,4 @@ Built from experience creating implementation plans that actually get executed, 
 
 Current version: 1.0.0
 
-## Changelog
-
-### 1.0.0 (Initial Release)
-- Core skill structure with progressive disclosure
-- Validation checklist for assumptions
-- AI delegation patterns and examples
-- Three complete example plans (good, bad, complex)
+See [CHANGELOG.md](CHANGELOG.md) for detailed version history.
